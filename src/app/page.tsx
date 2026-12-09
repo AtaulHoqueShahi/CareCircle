@@ -20,7 +20,7 @@ import {
   ShieldCheck,
   Clock,
 } from "lucide-react";
-import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
 
 
 const events = [
@@ -162,9 +162,76 @@ export default function Home() {
 
   return (
     <>
-     
+      
 
-     
+      <main className="min-h-screen bg-[#f7faf7] text-[#173528]">
+
+        {/* HERO SECTION */}
+        <section id="home" className="px-5 pb-16 pt-10 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 overflow-hidden rounded-[32px] bg-[#073d2b] px-7 py-14 sm:px-12 lg:grid-cols-2 lg:px-16 lg:py-20">
+
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-bold text-emerald-200">
+                <Sparkles size={15} />
+                A COMMUNITY THAT CARES
+              </span>
+
+              <h1 className="mt-7 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
+                A little of your time.
+                <span className="mt-2 block text-emerald-300">
+                  A lasting change.
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-xl text-sm leading-8 text-emerald-100/80 sm:text-base">
+                Great things happen when people come together.
+                Discover local events, connect with volunteers
+                and make your community a better place.
+              </p>
+
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a
+                  href="#events"
+                  className="flex items-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-sm font-extrabold text-emerald-950 transition hover:-translate-y-1 hover:bg-amber-300"
+                >
+                  Explore Events
+                  <ArrowRight size={18} />
+                </a>
+
+                <Link
+                  href="/create-event"
+                  className="rounded-xl border border-white/30 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  Start an Event
+                </Link>
+              </div>
+
+              <div className="mt-10 flex items-center gap-3 text-sm text-emerald-100/80">
+                <HeartHandshake className="text-amber-400" size={25} />
+                Together we can make a difference.
+              </div>
+            </div>
+
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1100"
+                alt="Community volunteers"
+                className="h-[330px] w-full rounded-3xl object-cover shadow-2xl sm:h-[430px]"
+              />
+
+              <div className="absolute -bottom-5 -left-3 rounded-2xl bg-white p-5 shadow-xl sm:-left-7">
+                <p className="text-xl font-black text-emerald-900">
+                  Make an Impact
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  One action at a time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* IMPACT STATISTICS */}
         <section id="impact" className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid grid-cols-2 gap-4 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm lg:grid-cols-4 lg:p-9">
             {[
@@ -185,7 +252,7 @@ export default function Home() {
           </div>
         </section>
 
-      
+        {/* FEATURES SECTION */}
         <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[3px] text-emerald-600">
@@ -551,6 +618,7 @@ export default function Home() {
           </div>
         </section>
 
+      </main>
 
     
     </>
