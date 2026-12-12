@@ -41,30 +41,25 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-emerald-50 px-4 py-16 dark:bg-gray-950">
+    <main className="flex min-h-screen items-center justify-center bg-emerald-50 px-4 py-12 dark:bg-gray-950">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-900">
         <div className="mb-8 text-center">
-          <Link
-            href="/"
-            className="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400"
-          >
-            CareCircle
+          <Link href="/" className="text-3xl font-extrabold text-emerald-800">
+            Care<span className="text-emerald-500">Circle</span>
           </Link>
 
           <h1 className="mt-5 text-2xl font-bold text-gray-900 dark:text-white">
             Welcome Back!
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-gray-500">
             Login to continue your journey.
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium">
-              Email Address
-            </label>
+            <label className="mb-2 block text-sm font-semibold">Email Address</label>
             <input
               required
               type="email"
@@ -76,9 +71,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium">
-              Password
-            </label>
+            <label className="mb-2 block text-sm font-semibold">Password</label>
             <input
               required
               type="password"
@@ -90,7 +83,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600 dark:bg-red-950">
+            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
               {error}
             </p>
           )}
@@ -98,19 +91,22 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-emerald-800 px-4 py-3 font-bold text-white transition hover:bg-emerald-700 disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+        <p className="mt-6 text-center text-sm text-gray-600">
           Don't have an account?{" "}
-          <Link
-            href="/register"
-            className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
-          >
+          <Link href="/register" className="font-bold text-emerald-700 hover:underline">
             Register
+          </Link>
+        </p>
+
+        <p className="mt-4 text-center">
+          <Link href="/" className="text-sm text-gray-500 hover:text-emerald-700">
+            ← Back to Home
           </Link>
         </p>
       </div>
