@@ -134,7 +134,7 @@ export default function JoinedEventsPage() {
               YOUR ACTIVITIES
             </p>
             <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Events You're Part Of
+              Events You Are Part Of
             </h2>
             <p className="mt-2 text-sm text-slate-500">
               Manage and explore the events you have joined.
