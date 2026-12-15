@@ -23,6 +23,42 @@ export default function RegisterPage() {
     e.preventDefault();
     setError("");
 
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+
+    if (!cleanName) {
+      setError("Please enter your full name.");
+      return;
+    }
+
+    if (!cleanEmail) {
+      setError("Please enter your email address.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (image.trim()) {
+      try {
+        const photoUrl = new URL(image.trim());
+
+        if (!["http:", "https:"].includes(photoUrl.protocol)) {
+          throw new Error("Invalid URL");
+        }
+      } catch {
+        setError("Please enter a valid profile photo URL.");
+        return;
+      }
+    }
+
+    if (!password) {
+      setError("Please enter a password.");
+      return;
+    }
+
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
@@ -30,6 +66,11 @@ export default function RegisterPage() {
 
     if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
       setError("Password needs uppercase and lowercase letters.");
+      return;
+    }
+
+    if (!confirmPassword) {
+      setError("Please confirm your password.");
       return;
     }
 
@@ -42,8 +83,8 @@ export default function RegisterPage() {
       setLoading(true);
 
       const result = await signUp.email({
-        name,
-        email,
+        name: cleanName,
+        email: cleanEmail,
         password,
         image: image.trim() || undefined,
       });
@@ -85,70 +126,97 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030712] px-4 py-10">
-      <div className="mx-auto max-w-md rounded-2xl bg-[#111827] p-6 shadow-xl sm:p-8">
+    <main className="min-h-screen bg-[#f7faf7] px-4 py-10 transition-colors duration-300 dark:bg-[#030712]">
+      <div className="mx-auto max-w-md rounded-2xl border border-emerald-100 bg-white p-6 shadow-xl transition-colors duration-300 dark:border-gray-800 dark:bg-[#111827] sm:p-8">
         <div className="mb-7 text-center">
-          <Link href="/" className="text-3xl font-extrabold text-emerald-500">
+          <Link
+            href="/"
+            className="text-3xl font-extrabold text-emerald-700 dark:text-emerald-500"
+          >
             CareCircle
           </Link>
-          <h1 className="mt-4 text-2xl font-bold text-white">
+
+          <h1 className="mt-4 text-2xl font-bold text-emerald-950 dark:text-white">
             Create Your Account
           </h1>
-          <p className="mt-2 text-sm text-gray-400">
+
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Join our community and make a difference.
           </p>
         </div>
 
-        <form onSubmit={handleRegister} className="space-y-5">
+        <form onSubmit={handleRegister} noValidate className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm text-gray-200">Full Name</label>
+            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
+              Full Name
+            </label>
+
             <input
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                setError("");
+              }}
               placeholder="Enter your name"
               autoComplete="name"
-              required
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-emerald-500"
+              className="w-full rounded-lg border border-emerald-100 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-gray-200">Email Address</label>
+            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
+              Email Address
+            </label>
+
             <input
-              type="email"
+              type="text"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
+              }}
               placeholder="Enter your email"
               autoComplete="email"
-              required
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-emerald-500"
+              className="w-full rounded-lg border border-emerald-100 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-gray-200">Profile Photo URL</label>
+            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
+              Profile Photo URL
+            </label>
+
             <input
-              type="url"
+              type="text"
               value={image}
-              onChange={(e) => setImage(e.target.value)}
+              onChange={(e) => {
+                setImage(e.target.value);
+                setError("");
+              }}
               placeholder="https://example.com/photo.jpg"
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-emerald-500"
+              className="w-full rounded-lg border border-emerald-100 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-gray-200">Password</label>
+            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
+              Password
+            </label>
+
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError("");
+              }}
               placeholder="Create a password"
               autoComplete="new-password"
-              required
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-emerald-500"
+              className="w-full rounded-lg border border-emerald-100 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
             />
-            <div className="mt-2 space-y-1 text-xs text-gray-400">
+
+            <div className="mt-2 space-y-1 text-xs text-gray-500 dark:text-gray-400">
               <p>○ At least 6 characters</p>
               <p>○ One uppercase letter (A-Z)</p>
               <p>○ One lowercase letter (a-z)</p>
@@ -156,20 +224,25 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-gray-200">Confirm Password</label>
+            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
+              Confirm Password
+            </label>
+
             <input
               type="password"
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={(e) => {
+                setConfirmPassword(e.target.value);
+                setError("");
+              }}
               placeholder="Confirm your password"
               autoComplete="new-password"
-              required
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-emerald-500"
+              className="w-full rounded-lg border border-emerald-100 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
+            <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">
               {error}
             </p>
           )}
@@ -177,37 +250,45 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="w-full rounded-lg bg-emerald-700 py-3 font-semibold text-white hover:bg-emerald-600 disabled:opacity-60"
+            className="w-full rounded-lg bg-emerald-700 py-3 font-semibold text-white transition hover:bg-emerald-600 disabled:opacity-60"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
         <div className="my-6 flex items-center gap-3">
-          <div className="h-px flex-1 bg-gray-700" />
-          <span className="text-xs text-gray-400">OR CONTINUE WITH</span>
-          <div className="h-px flex-1 bg-gray-700" />
+          <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
+          <span className="text-xs text-gray-500 dark:text-gray-400">
+            OR CONTINUE WITH
+          </span>
+          <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogle}
           disabled={loading || googleLoading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 font-medium text-gray-800 hover:bg-gray-100 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 font-medium text-gray-800 transition hover:bg-gray-100 disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
         >
           <span className="text-xl font-bold text-blue-600">G</span>
           {googleLoading ? "Connecting..." : "Continue with Google"}
         </button>
 
-        <p className="mt-6 text-center text-sm text-gray-400">
+        <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-emerald-500">
+          <Link
+            href="/login"
+            className="font-semibold text-emerald-700 hover:underline dark:text-emerald-500"
+          >
             Login
           </Link>
         </p>
 
         <div className="mt-5 text-center">
-          <Link href="/" className="text-sm text-gray-500 hover:text-emerald-400">
+          <Link
+            href="/"
+            className="text-sm text-gray-500 transition hover:text-emerald-600 dark:text-gray-500 dark:hover:text-emerald-400"
+          >
             ← Back to Home
           </Link>
         </div>
@@ -215,4 +296,3 @@ export default function RegisterPage() {
     </main>
   );
 }
-

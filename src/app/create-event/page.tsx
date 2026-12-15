@@ -1,4 +1,4 @@
 
 "use client";
 
-export { default } from "@/app/events/[id]/create/page";
+export { default } from "@/app/events/create/page";
