@@ -1,12 +1,10 @@
 # CareCircle - Social Development Events Platform
 
-CareCircle is a social development events platform where people can
-discover upcoming community events, join meaningful activities, and
-manage the events they organize.
+CareCircle is a social development events platform where people can discover upcoming community events, join meaningful activities, and manage the events they organize.
 
 ## Live Website
 
-Live Website: `ADD_YOUR_LIVE_WEBSITE_URL_HERE`
+Live Website: ADD_YOUR_LIVE_WEBSITE_URL_HERE
 
 ## Project Repositories
 
@@ -51,3 +49,46 @@ Follow these steps to run the client locally.
 
 ```bash
 git clone https://github.com/AtaulHoqueShahi/CareCircle.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd CareCircle
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the project root and add:
+
+```env
+NEXT_PUBLIC_AUTH_URL=http://localhost:5000
+```
+
+Make sure the CareCircle backend server is configured and running before using authentication and event-related features.
+
+Backend environment variables and database configuration should be set up separately in the server repository.
+
+### 5. Run the Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Project Purpose
+
+CareCircle aims to make community participation easier by bringing social development events and interested participants together through one platform.
+
+Users can discover opportunities, participate in events, and organize activities that contribute to their communities.
+
+## License
+
+This project was developed as part of the Programming Hero Mission SCIC assignment.
