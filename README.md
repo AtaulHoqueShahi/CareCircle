@@ -88,7 +88,3 @@ Open http://localhost:3000 in your browser.
 CareCircle aims to make community participation easier by bringing social development events and interested participants together through one platform.
 
 Users can discover opportunities, participate in events, and organize activities that contribute to their communities.
-
-## License
-
-This project was developed as part of the Programming Hero Mission SCIC assignment.
