@@ -1,9 +1,14 @@
+
 import type { NextConfig } from "next";
 
+const authServerUrl = (
+  process.env.AUTH_SERVER_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +16,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${authServerUrl}/api/:path*`,
+      },
+    ];
   },
 };
 
